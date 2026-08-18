@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Repositories;
+
+use App\Models\Livro;
+
+class LivroRepository
+{
+    public function listar()
+    {
+        return Livro::all();
+    }
+
+    public function criar(array $dados){
+        return Livro::create($dados);
+    }
+}
