@@ -19,4 +19,9 @@ class LivroService
     {
         return $this->repository->criar($dados);
     }
+
+    public function buscarPorId(int $id)
+    {
+        return $this->repository->buscarPorId($id);
+    }
 }

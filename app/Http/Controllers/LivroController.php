@@ -39,4 +39,12 @@ class LivroController extends Controller
         return redirect('/livros')
             ->with('success', 'Livro cadastrado com sucesso!');
     }
+
+    //Editar
+    public function edit($id)
+    {
+        $livro = $this->service->buscarPorId($id);
+
+        return view('livros.edit', compact('livro'));
+    }
 }

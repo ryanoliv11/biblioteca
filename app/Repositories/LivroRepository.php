@@ -14,4 +14,8 @@ class LivroRepository
     public function criar(array $dados){
         return Livro::create($dados);
     }
+
+    public function buscarPorId(int $id){
+        return Livro::find($id);
+    }
 }

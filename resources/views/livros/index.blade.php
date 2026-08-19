@@ -16,5 +16,7 @@
     @else
     <span>Emprestado</span>
     @endif
+
+    <a href="/livros/{{ $livro->id }}/edit">Editar</a>
 </div>
 @endforeach
