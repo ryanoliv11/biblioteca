@@ -11,11 +11,20 @@ class LivroRepository
         return Livro::all();
     }
 
-    public function criar(array $dados){
+    public function criar(array $dados)
+    {
         return Livro::create($dados);
     }
 
-    public function buscarPorId(int $id){
+    public function buscarPorId(int $id)
+    {
         return Livro::find($id);
+    }
+
+    public function update(Livro $livro, array $dados)
+    {
+        $livro->update($dados);
+
+        return $livro;
     }
 }

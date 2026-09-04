@@ -24,4 +24,11 @@ class LivroService
     {
         return $this->repository->buscarPorId($id);
     }
+
+    public function update(int $id, array $dados)
+    {
+        $livro = $this->repository->buscarPorId($id);
+
+        return $this->repository->update($livro, $dados);
+    }
 }

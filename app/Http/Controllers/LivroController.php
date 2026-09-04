@@ -40,11 +40,24 @@ class LivroController extends Controller
             ->with('success', 'Livro cadastrado com sucesso!');
     }
 
-    //Editar
+    //Mostrar o formulário de editar
     public function edit($id)
     {
         $livro = $this->service->buscarPorId($id);
 
         return view('livros.edit', compact('livro'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $dados = $request->validate([
+            'titulo' => 'required|string|max:255',
+            'autor' => 'required|string|max:255',
+        ]);
+
+        $this->service->update($id, $dados);
+
+        return redirect('/livros')
+            ->with('success', 'Livro atualizado com sucesso!');
     }
 }
